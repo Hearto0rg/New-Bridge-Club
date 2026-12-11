@@ -5,15 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NewBridge Community</title>
     <link rel="shortcut icon" href="./img/fav.png" type="image/x-icon">
-    
+
+    <!-- Open Graph / Превью для Telegram, WhatsApp и соцсетей -->
+    <meta name="description" content="NewBridge Community — студенческое сообщество, мероприятия, руководство и коллаборации.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://new-bridge-community.pages.dev/">
+    <meta property="og:title" content="NewBridge Community">
+    <meta property="og:description" content="We unite people of different backgrounds. Команда, ивенты, коллаборации и контакты клуба.">
+    <meta property="og:image" content="https://new-bridge-community.pages.dev/img/logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NewBridge Community">
+    <meta name="twitter:description" content="We unite people of different backgrounds. Команда, ивенты, коллаборации и контакты клуба.">
+    <meta name="twitter:image" content="https://new-bridge-community.pages.dev/img/logo.png">
+
     <!-- Подключение Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
+
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
         :root {
             --olive-dark: #2a342a;
@@ -23,7 +35,7 @@
             --milk-light: #f5f2eb;
             --milk-yellow: #f4ecd8;
             --president-yellow: #ffdf84;
-            --chancellor-secretary-bg: #f9e6b6; /* Цвет карточки секретаря канцлера */
+            --chancellor-secretary-bg: #f9e6b6;
             --gold: #c5a880;
             --gold-light: #dfcaa8;
             --text-dark: #1a221a;
@@ -43,7 +55,6 @@
             position: relative;
         }
 
-        /* Декоративная рамка */
         body::before {
             content: '';
             position: fixed;
@@ -53,7 +64,6 @@
             z-index: 1000;
         }
 
-        /* Canvas для лёгкого снега и искр */
         #winterCanvas {
             position: fixed;
             top: 0;
@@ -145,12 +155,17 @@
 
         .ny-marquee-track {
             display: flex;
+            gap: 48px;
             width: max-content;
-            animation: nyMarqueeScroll 26s linear infinite;
+            will-change: transform;
+            animation: nyMarqueeScroll 24s linear infinite;
         }
 
-        .ny-marquee-track:hover {
-            animation-play-state: paused;
+        /* Пауза только на устройствах с мышью (не залипает на тач-экранах) */
+        @media (hover: hover) and (pointer: fine) {
+            .ny-marquee-track:hover {
+                animation-play-state: paused;
+            }
         }
 
         .ny-marquee-text {
@@ -159,15 +174,15 @@
             letter-spacing: 1px;
             color: var(--gold-light);
             white-space: nowrap;
-            padding-right: 40px;
+            flex-shrink: 0;
         }
 
         @keyframes nyMarqueeScroll {
             0% {
-                transform: translateX(0);
+                transform: translate3d(0, 0, 0);
             }
             100% {
-                transform: translateX(-50%);
+                transform: translate3d(-50%, 0, 0);
             }
         }
 
@@ -223,7 +238,6 @@
             color: var(--gold);
         }
 
-        /* Кнопка переключения языка */
         .lang-switch {
             background: transparent;
             border: 1px solid var(--gold);
@@ -242,7 +256,6 @@
             color: var(--olive-dark);
         }
 
-        /* Кнопка бургера (скрыта на ПК) */
         .burger-btn {
             display: none;
             background: none;
@@ -606,7 +619,6 @@
             margin-top: 10px;
         }
 
-        /* Адаптивность и Бургер-меню */
         @media (max-width: 768px) {
             .burger-btn {
                 display: block;
@@ -669,15 +681,15 @@
                 justify-content: center;
             }
 
-            .card-style-4 { 
-                flex-direction: column; 
-                text-align: center; 
+            .card-style-4 {
+                flex-direction: column;
+                text-align: center;
             }
-            .card-style-4 img { 
-                width: 100%; 
-                height: 220px; 
-                border-right: none; 
-                border-bottom: 2px solid var(--gold); 
+            .card-style-4 img {
+                width: 100%;
+                height: 220px;
+                border-right: none;
+                border-bottom: 2px solid var(--gold);
             }
             .content-style-4 {
                 padding: 20px;
@@ -690,10 +702,8 @@
 </head>
 <body>
 
-    <!-- Лёгкий canvas для снежинок и золотых искр -->
     <canvas id="winterCanvas" aria-hidden="true"></canvas>
 
-    <!-- Навигация -->
     <header>
         <div class="nav-container">
             <div class="logo-area">
@@ -701,8 +711,7 @@
                     <div class="logo-text">NEWBRIDGE</div>
                 </a>
             </div>
-            
-            <!-- Кнопка бургер-меню -->
+
             <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню">
                 <i class="fas fa-bars"></i>
             </button>
@@ -721,48 +730,32 @@
         <!-- Новогодняя гирлянда и бегущая строка -->
         <div class="ny-marquee-wrapper" aria-hidden="true">
             <div class="garland-rope">
-                <span class="bulb"></span>
-                <span class="bulb"></span>
-                <span class="bulb"></span>
-                <span class="bulb"></span>
-                <span class="bulb"></span>
-                <span class="bulb"></span>
-                <span class="bulb"></span>
-                <span class="bulb"></span>
-                <span class="bulb"></span>
-                <span class="bulb"></span>
-                <span class="bulb"></span>
-                <span class="bulb"></span>
-                <span class="bulb"></span>
-                <span class="bulb"></span>
-                <span class="bulb"></span>
-                <span class="bulb"></span>
-                <span class="bulb"></span>
-                <span class="bulb"></span>
-                <span class="bulb"></span>
-                <span class="bulb"></span>
+                <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+                <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+                <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+                <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+                <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
             </div>
             <div class="ny-marquee">
                 <div class="ny-marquee-track">
-                    <span class="ny-marquee-text" data-ru="🎄 С наступающим Новым годом от NewBridge Community! ❄️ Тепла, уюта и ярких встреч! 🎁" data-en="🎄 Happy New Year from NewBridge Community!❄️ Warmth, joy, and bright moments! 🎁">🎄 С наступающим Новым годом от NewBridge Community! ❄️ Тепла, уюта и ярких встреч! 🎁</span>
-                    <span class="ny-marquee-text" data-ru="🎄 С наступающим Новым годом от NewBridge Community! ❄️ Тепла, уюта и ярких встреч! 🎁" data-en="🎄 Happy New Year from NewBridge Community!❄️ Warmth, joy, and bright moments! 🎁">🎄 С наступающим Новым годом от NewBridge Community!❄️ Тепла, уюта и ярких встреч! 🎁</span>
+                    <span class="ny-marquee-text" data-ru="🎄 С наступающим Новым годом от NewBridge Community! ❄️ Тепла, уюта и ярких встреч! 🎁" data-en="🎄 Happy New Year from NewBridge Community! ❄️ Warmth, joy, and bright moments! 🎁">🎄 С наступающим Новым годом от NewBridge Community! ❄️ Тепла, уюта и ярких встреч! 🎁</span>
+                    <span class="ny-marquee-text" data-ru="🎄 С наступающим Новым годом от NewBridge Community! ❄️ Тепла, уюта и ярких встреч! 🎁" data-en="🎄 Happy New Year from NewBridge Community! ❄️ Warmth, joy, and bright moments! 🎁">🎄 С наступающим Новым годом от NewBridge Community! ❄️ Тепла, уюта и ярких встреч! 🎁</span>
+                    <span class="ny-marquee-text" data-ru="🎄 С наступающим Новым годом от NewBridge Community! ❄️ Тепла, уюта и ярких встреч! 🎁" data-en="🎄 Happy New Year from NewBridge Community! ❄️ Warmth, joy, and bright moments! 🎁">🎄 С наступающим Новым годом от NewBridge Community! ❄️ Тепла, уюта и ярких встреч! 🎁</span>
+                    <span class="ny-marquee-text" data-ru="🎄 С наступающим Новым годом от NewBridge Community! ❄️ Тепла, уюта и ярких встреч! 🎁" data-en="🎄 Happy New Year from NewBridge Community! ❄️ Warmth, joy, and bright moments! 🎁">🎄 С наступающим Новым годом от NewBridge Community! ❄️ Тепла, уюта и ярких встреч! 🎁</span>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Главный блок -->
     <section class="hero">
         <h1>NewBridge Community</h1>
-        <p>We unite people of different backgrounds</p>
+        <p data-ru="We unite people of different backgrounds" data-en="We unite people of different backgrounds">We unite people of different backgrounds</p>
     </section>
 
-    <!-- Секция Команды -->
     <section id="team" class="team-container">
         <h2 class="section-title" data-ru="Наша Команда" data-en="Our Team">Наша Команда</h2>
         <div class="grid-style-4">
-            
-            <!-- 1. Канцлер -->
+
             <div class="card-style-4 president-card">
                 <img src="./img/image1.png" alt="Канцлер">
                 <div class="content-style-4">
@@ -770,14 +763,13 @@
                     <p class="role" data-ru="Канцлер" data-en="Chancellor">Канцлер</p>
                     <span class="desc" data-ru="«Руководство и стратегическое развитие NewBridge Community»" data-en="«Leadership and strategic development of NewBridge Community»">«Руководство и стратегическое развитие NewBridge Community»</span>
                     <div class="contact-info">
-                        <span>📞 +998 90 082 68 08</span>
-                        <span>📞 +998 50 700 82 68</span>
-                        <span>✈️ <a href="https://t.me/Asian_ZlatoVlaska" target="_blank">@Asian_ZlatoVlaska</a></span>
+                        <a href="tel:+998900826808">📞 +998 90 082 68 08</a>
+                        <a href="tel:+998507008268">📞 +998 50 700 82 68</a>
+                        <a href="https://t.me/Asian_ZlatoVlaska" target="_blank" rel="noopener">✈️ @Asian_ZlatoVlaska</a>
                     </div>
                 </div>
             </div>
 
-            <!-- Саидова Севинч -->
             <div class="card-style-4 secretary-card">
                 <img src="./img/image4.png" alt="Саидова Севинч">
                 <div class="content-style-4">
@@ -785,22 +777,21 @@
                     <p class="role" data-ru="Канц-секретарь и первый заместитель канцлера" data-en="Chancellor Secretary & First Deputy Chancellor">Канц-секретарь и первый заместитель канцлера</p>
                     <span class="desc" data-ru="«Организационная поддержка и координация работы офиса канцлера»" data-en="«Organizational support and coordination of the Chancellor's office»">«Организационная поддержка и координация работы офиса канцлера»</span>
                     <div class="contact-info">
-                        <span>📞 +998 88 445 22 62</span>
-                        <span>✈️ <a href="https://t.me/saidova1100" target="_blank">@saidova1100</a></span>
+                        <a href="tel:+998884452262">📞 +998 88 445 22 62</a>
+                        <a href="https://t.me/saidova1100" target="_blank" rel="noopener">✈️ @saidova1100</a>
                     </div>
                 </div>
             </div>
 
-            <!-- Саттаров Нурсардор -->
             <div class="card-style-4">
                 <img src="./img/image3.png" alt="Саттаров Нурсардор">
                 <div class="content-style-4">
                     <h3 data-ru="Саттаров Нурсардор" data-en="Sattarov Nursardor">Саттаров Нурсардор</h3>
                     <p class="role" data-ru="Гендиректор по внешним отношениям и сотрудничеству" data-en="General Director of External Relations & Cooperation">Гендиректор по внешним отношениям и сотрудничеству</p>
-                    <span class="desc" data-ru="«Сотрудничество с другими студенческими клубами, университетами, организациями, поиск спонсоров и инвесторов. Качества: дисциплина, менеджмент, планирование, опытный участник МУНов». " data-en="«Cooperation with student clubs, universities, organizations, sponsor & investor recruitment. Attributes: discipline, management, planning, experienced MUN participant».">«Сотрудничество с другими студенческими клубами, университетами, организациями, поиск спонсоров и инвесторов. Качества: дисциплина, менеджмент, планирование, опытный участник МУНов».</span>
+                    <span class="desc" data-ru="«Сотрудничество с другими студенческими клубами, университетами, организациями, поиск спонсоров и инвесторов. Качества: дисциплина, менеджмент, планирование, опытный участник МУНов»." data-en="«Cooperation with student clubs, universities, organizations, sponsor & investor recruitment. Attributes: discipline, management, planning, experienced MUN participant».">«Сотрудничество с другими студенческими клубами, университетами, организациями, поиск спонсоров и инвесторов. Качества: дисциплина, менеджмент, планирование, опытный участник МУНов».</span>
                     <div class="contact-info">
-                        <span>📞 +998 91 192 48 49</span>
-                        <span>✈️ <a href="https://t.me/SatNursar" target="_blank">@SatNursar</a></span>
+                        <a href="tel:+998911924849">📞 +998 91 192 48 49</a>
+                        <a href="https://t.me/SatNursar" target="_blank" rel="noopener">✈️ @SatNursar</a>
                     </div>
                 </div>
             </div>
@@ -808,12 +799,10 @@
         </div>
     </section>
 
-    <!-- План ивентов -->
     <section id="events" class="events-section">
         <h2 class="section-title" style="color: var(--milk-light);" data-ru="Планы Ивентов" data-en="Event Plans">Планы Ивентов</h2>
         <div class="events-container">
-            
-            <!-- Ивент 1 -->
+
             <div class="event-item">
                 <div class="event-left">
                     <span class="event-status completed" data-ru="Проведено ✅" data-en="Completed ✅">Проведено ✅</span>
@@ -823,29 +812,27 @@
                     <span data-ru="Коллаборация с Центром Молодёжи" data-en="Collaboration with Youth Center">Коллаборация с Центром Молодёжи</span>
                 </div>
                 <div class="event-right">
-                    <a href="https://t.me/NewBridge_Official_Cookie" target="_blank" class="tg-link">
+                    <a href="https://t.me/NewBridge_Official_Cookie" target="_blank" rel="noopener" class="tg-link">
                         <i class="fab fa-telegram"></i> <span data-ru="Детали в Telegram" data-en="Details in Telegram">Детали в Telegram</span>
                     </a>
                 </div>
             </div>
 
-            <!-- Ивент 2 -->
             <div class="event-item">
                 <div class="event-left">
                     <span class="event-status completed" data-ru="Проведено ✅" data-en="Completed ✅">Проведено ✅</span>
                 </div>
                 <div class="event-middle">
-                    <h4 data-ru="Movie Night" data-en="Movie Night">Movie Evening</h4>
+                    <h4 data-ru="Movie Night" data-en="Movie Night">Movie Night</h4>
                     <span data-ru="Уютный киновечер для сообщества" data-en="Cozy movie night for the community">Уютный киновечер для сообщества</span>
                 </div>
                 <div class="event-right">
-                    <a href="https://t.me/NewBridge_Official_Cookie" target="_blank" class="tg-link">
+                    <a href="https://t.me/NewBridge_Official_Cookie" target="_blank" rel="noopener" class="tg-link">
                         <i class="fab fa-telegram"></i> <span data-ru="Детали в Telegram" data-en="Details in Telegram">Детали в Telegram</span>
                     </a>
                 </div>
             </div>
 
-            <!-- Ивент 3 -->
             <div class="event-item">
                 <div class="event-left">
                     <span class="event-status upcoming" data-ru="Предстоящее" data-en="Upcoming">Предстоящее</span>
@@ -855,7 +842,7 @@
                     <span data-ru="В нашем уникальном стиле в коллаборации с UWED" data-en="In our unique style in collaboration with UWED">В нашем уникальном стиле в коллаборации с UWED</span>
                 </div>
                 <div class="event-right">
-                    <a href="https://t.me/NewBridge_Official_Cookie" target="_blank" class="tg-link">
+                    <a href="https://t.me/NewBridge_Official_Cookie" target="_blank" rel="noopener" class="tg-link">
                         <i class="fab fa-telegram"></i> <span data-ru="Детали в Telegram" data-en="Details in Telegram">Детали в Telegram</span>
                     </a>
                 </div>
@@ -864,7 +851,6 @@
         </div>
     </section>
 
-    <!-- Коллаборации / Партнеры -->
     <section id="partners" class="partners-section">
         <h2 class="section-title" data-ru="Коллаборации" data-en="Collaborations">Коллаборации</h2>
         <div class="partners-grid">
@@ -875,7 +861,6 @@
         </div>
     </section>
 
-    <!-- Блок для Флага и Логотипа перед футером -->
     <div class="media-container">
         <div class="media-box">
             <img src="./img/flag.png" alt="Flag">
@@ -885,18 +870,16 @@
         </div>
     </div>
 
-    <!-- Футер -->
     <footer>
         <div class="logo-text" style="margin-bottom: 10px;">NEWBRIDGE</div>
         <p data-ru="newbridge.official.cookie@gmail.com | 100007, Узбекистан, Ташкент, проспект Мустакиллик, 54" data-en="newbridge.official.cookie@gmail.com | 100007, Uzbekistan, Tashkent, Mustaqillik Avenue, 54">newbridge.official.cookie@gmail.com | 100007, Узбекистан, Ташкент, проспект Мустакиллик, 54</p>
         <div class="footer-socials">
-            <a href="https://instagram.com/newbridge.community?cplk=b3Bjcm1pZjA3eHky"><i class="fab fa-instagram"></i></a>
-            <a href="https://t.me/NewBridge_Official_Cookie" target="_blank"><i class="fab fa-telegram"></i></a>
+            <a href="https://instagram.com/newbridge.community?cplk=b3Bjcm1pZjA3eHky" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+            <a href="https://t.me/NewBridge_Official_Cookie" target="_blank" rel="noopener"><i class="fab fa-telegram"></i></a>
         </div>
         <p class="footer-motto">We unite people of different backgrounds</p>
     </footer>
 
-    <!-- Скрипты: Бургер-меню, Переводчик и Оптимизированный снег с искрами -->
     <script>
         const burgerBtn = document.getElementById('burgerBtn');
         const navMenu = document.getElementById('navMenu');
@@ -922,7 +905,6 @@
             });
         });
 
-        // Переключение языка RU / EN
         const langBtn = document.getElementById('langBtn');
         let currentLang = 'ru';
 
@@ -936,7 +918,6 @@
             });
         });
 
-        // Оптимизированный снег и золотые искры (без лагов)
         (() => {
             const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             if (prefersReducedMotion) return;
@@ -948,7 +929,7 @@
             let height = 0;
             let animationId = null;
             let lastTime = 0;
-            const fpsInterval = 1000 / 35; // Ограничение до ~35 FPS для плавности и экономии ресурсов
+            const fpsInterval = 1000 / 35;
 
             const isMobile = window.innerWidth < 768;
             const SNOW_COUNT = isMobile ? 22 : 35;
@@ -998,7 +979,6 @@
 
                 ctx.clearRect(0, 0, width, height);
 
-                // Отрисовка мягких снежинок (без shadowBlur, чтобы не нагружать GPU)
                 for (let i = 0; i < snowflakes.length; i++) {
                     const s = snowflakes[i];
                     s.y += s.speedY;
@@ -1020,7 +1000,6 @@
                     ctx.fill();
                 }
 
-                // Отрисовка тёплых золотых искр
                 for (let i = 0; i < sparks.length; i++) {
                     const sp = sparks[i];
                     sp.y += sp.speedY;
@@ -1040,7 +1019,6 @@
                 }
             }
 
-            // Пауза при уходе со вкладки
             document.addEventListener('visibilitychange', () => {
                 if (document.hidden) {
                     cancelAnimationFrame(animationId);
